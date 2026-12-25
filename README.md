@@ -1,3 +1,19 @@
+# AgentsSwarm contribution notes
+
+[Piyush Upadhyay](https://github.com/piyushu69) · Fork of [Adi-3108/AgentsSwarm](https://github.com/Adi-3108/AgentsSwarm)
+
+[Upstream PR #10](https://github.com/Adi-3108/AgentsSwarm/pull/10) · [Review the diff](https://github.com/Adi-3108/AgentsSwarm/pull/10/files) · [Read the regression test](https://github.com/piyushu69/AgentsSwarm/blob/workstream/4a-approval-test/backend/tests/unit/test_m4_approval_gate.py)
+
+The approval test patched a database helper that the route no longer exposed. My change supplies the mock database through the route’s `db` argument. That lets the test reach the real check for an already executed request.
+
+The regression test expects HTTP 400 and verifies that the approval gate and event bus stay untouched. Both targeted backend tests passed locally. The change is limited to test code.
+
+The proposed code lives on [`workstream/4a-approval-test`](https://github.com/piyushu69/AgentsSwarm/tree/workstream/4a-approval-test). I used Codex to help prepare and test this contribution.
+
+---
+
+**Original project README** · [Adi-3108/AgentsSwarm](https://github.com/Adi-3108/AgentsSwarm)
+
 # 🌀 Nexsus — Agent Swarms Orchestrator
 
 **Nexsus** is a production-grade, multi-agent AI orchestration platform built for the **Nationwide Microsoft Hackathon** under the official **Agent Swarms** theme.
